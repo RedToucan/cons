@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { posts } from "@/lib/posts";
 import { getPostCoverImage } from "@/lib/getCoverImage";
 import type { Metadata } from "next";
@@ -259,9 +260,11 @@ export default async function PostPage({ params }: Props) {
           <span style={{ fontSize: "0.85rem", color: "var(--text-muted)", display: "block", marginBottom: "0.5rem" }}>관련 태그:</span>
           <div className="tag-list">
             {post.tags.map(tag => (
-              <Link key={tag} href={`/?tag=${tag}`} rel="nofollow" className="tag-badge">
-                #{tag}
-              </Link>
+              <Fragment key={tag}>
+                <Link href={`/?tag=${tag}`} rel="nofollow" className="tag-badge">
+                  #{tag}
+                </Link>{' '}
+              </Fragment>
             ))}
           </div>
         </div>

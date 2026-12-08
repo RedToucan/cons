@@ -14,6 +14,7 @@
   --border-color: #e5dfd2;    /* Soft warm earthy separator */
   --card-shadow: 0 4px 12px rgba(21, 50, 37, 0.03);
   --card-hover-shadow: 0 12px 24px rgba(21, 50, 37, 0.06);
+  --board-tint: #eaf6fc;      /* Light sky tint marking the casual free board, distinct from the essay palette */
 
   /* Fonts */
   --font-serif: var(--next-font-serif, 'Playfair Display', Georgia, serif);
@@ -43,7 +44,26 @@
     --border-color: #242c27;
     --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     --card-hover-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    --board-tint: #10202a;      /* Muted deep blue tint marking the casual free board in dark mode */
   }
+}
+
+/* Free board (자유게시판): a deliberately lighter, conversational register.
+   Uses --accent-sky instead of the essay archive's forest/terracotta identity
+   so the two areas read as visually distinct without feeling like a different site. */
+.board-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-sky);
+  background-color: var(--board-tint);
+  border: 1px solid var(--accent-sky);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  margin: 0.75rem auto 0;
 }
 
 /* Reset and Core Styling */

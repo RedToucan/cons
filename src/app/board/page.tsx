@@ -154,23 +154,23 @@ export default function BoardPage() {
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: '1rem 0' }}>
       {/* Board Header */}
       <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-        <h2 style={{ fontSize: '2.25rem', marginBottom: '0.5rem', fontFamily: 'var(--font-serif)' }}>자유게시판</h2>
-        <p style={{ color: 'var(--text-muted)', fontSize: '1rem', fontStyle: 'italic', fontFamily: 'var(--font-serif)' }}>
+        <h2 style={{ fontSize: '2.25rem', marginBottom: '0.5rem', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--text-main)' }}>자유게시판</h2>
+        <p style={{ color: 'var(--text-muted)', fontSize: '1rem', fontFamily: 'var(--font-sans)' }}>
           경험에 기반한 자유로운 생각과 따뜻한 의견을 남겨주세요.
         </p>
-        <hr className="editorial-hr" />
+        <span className="board-badge">에세이 아카이브와 별개로 운영되는 격식 없는 공간입니다</span>
       </div>
 
       {/* Write Post Section */}
       <div style={{
-        backgroundColor: 'var(--bg-secondary)',
-        border: '1px solid var(--border-color)',
-        borderRadius: '8px',
+        backgroundColor: 'var(--board-tint)',
+        border: '1px solid var(--accent-sky)',
+        borderRadius: '12px',
         padding: '2rem',
         marginBottom: '3rem',
         boxShadow: 'var(--card-shadow)'
       }}>
-        <h3 style={{ fontSize: '1.25rem', marginBottom: '1.25rem', color: 'var(--brand-navy)', fontFamily: 'var(--font-serif)' }}>의견 남기기</h3>
+        <h3 style={{ fontSize: '1.25rem', marginBottom: '1.25rem', color: 'var(--accent-sky)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>의견 남기기</h3>
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
@@ -251,10 +251,10 @@ export default function BoardPage() {
             style={{
               alignSelf: 'flex-end',
               padding: '0.65rem 1.5rem',
-              backgroundColor: 'var(--brand-navy)',
-              color: 'var(--bg-primary)',
+              backgroundColor: 'var(--accent-sky)',
+              color: '#fff',
               border: 'none',
-              borderRadius: '4px',
+              borderRadius: '999px',
               cursor: 'pointer',
               fontWeight: 'bold',
               fontSize: '0.95rem',
@@ -271,7 +271,7 @@ export default function BoardPage() {
 
       {/* Post List Section */}
       <div>
-        <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.5rem', color: 'var(--brand-navy)', fontFamily: 'var(--font-serif)' }}>
+        <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', borderBottom: '2px solid var(--accent-sky)', paddingBottom: '0.5rem', color: 'var(--text-main)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>
           최근 남겨진 의견들
         </h3>
 
@@ -298,7 +298,8 @@ export default function BoardPage() {
                 style={{
                   backgroundColor: 'var(--bg-primary)',
                   border: '1px solid var(--border-color)',
-                  borderRadius: '6px',
+                  borderLeft: '3px solid var(--accent-sky)',
+                  borderRadius: '10px',
                   padding: '1.5rem',
                   boxShadow: 'var(--card-shadow)',
                   position: 'relative'
@@ -307,7 +308,7 @@ export default function BoardPage() {
                 {/* Card Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                   <div>
-                    <span style={{ fontWeight: 'bold', fontSize: '1rem', color: 'var(--brand-navy)' }}>{post.nickname}</span>
+                    <span style={{ fontWeight: 'bold', fontSize: '1rem', color: 'var(--accent-sky)', fontFamily: 'var(--font-sans)' }}>{post.nickname}</span>
                     <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginLeft: '0.75rem' }}>{formatDate(post.createdAt)}</span>
                   </div>
                   <button

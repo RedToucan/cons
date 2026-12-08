@@ -259,9 +259,11 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
             {featuredPost.tags && featuredPost.tags.length > 0 && (
               <div className="tag-list" style={{ marginBottom: '1.25rem' }}>
                 {featuredPost.tags.map((tag) => (
-                  <Link key={tag} href={`/?tag=${tag}`} rel="nofollow" className="tag-badge">
-                    #{tag}
-                  </Link>
+                  <React.Fragment key={tag}>
+                    <Link href={`/?tag=${tag}`} rel="nofollow" className="tag-badge">
+                      #{tag}
+                    </Link>{' '}
+                  </React.Fragment>
                 ))}
               </div>
             )}
@@ -309,9 +311,11 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
             {featuredPost.tags && featuredPost.tags.length > 0 && (
               <div className="tag-list" style={{ marginBottom: '1.25rem' }}>
                 {featuredPost.tags.map((tag) => (
-                  <Link key={tag} href={`/?tag=${tag}`} rel="nofollow" className="tag-badge">
-                    #{tag}
-                  </Link>
+                  <React.Fragment key={tag}>
+                    <Link href={`/?tag=${tag}`} rel="nofollow" className="tag-badge">
+                      #{tag}
+                    </Link>{' '}
+                  </React.Fragment>
                 ))}
               </div>
             )}
@@ -364,9 +368,11 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
                   {post.tags && post.tags.length > 0 && (
                     <div className="tag-list" style={{ marginBottom: '1rem' }}>
                       {post.tags.map((tag) => (
-                        <Link key={tag} href={`/?tag=${tag}`} rel="nofollow" className="tag-badge">
-                          #{tag}
-                        </Link>
+                        <React.Fragment key={tag}>
+                          <Link href={`/?tag=${tag}`} rel="nofollow" className="tag-badge">
+                            #{tag}
+                          </Link>{' '}
+                        </React.Fragment>
                       ))}
                     </div>
                   )}
