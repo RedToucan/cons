@@ -6,7 +6,9 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack && node scripts/indexnow.js",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:bold": "node scripts/fix-bold.mjs",
+    "fix:bold": "node scripts/fix-bold.mjs --fix"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
