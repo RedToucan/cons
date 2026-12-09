@@ -11,6 +11,8 @@ import {
 } from "@/data/categories";
 import { getGuidesForPost } from "@/lib/guides";
 import { getSubcategoryLabel } from "@/lib/subcategories";
+import { getSeriesForPost } from "@/lib/series";
+import { SeriesBoxBottom, SeriesBoxTop } from "@/components/SeriesNav";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -22,9 +24,9 @@ const postsByDate = [...posts].sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
 );
 
-function findRelatedPosts(currentPost: Post) {
+function findRelatedPosts(currentPost: Post, excludeSlugs: Set<string>) {
   return posts
-    .filter((post) => post.slug !== currentPost.slug)
+    .filter((post) => post.slug !== currentPost.slug && !excludeSlugs.has(post.slug))
     .map((post) => {
       const sharedTags = post.tags.filter((tag) => currentPost.tags.includes(tag)).length;
       const score =
@@ -140,7 +142,12 @@ export default async function PostPage({ params }: Props) {
     currentPostIndex >= 0 && currentPostIndex < postsByDate.length - 1
       ? postsByDate[currentPostIndex + 1]
       : undefined;
-  const relatedPosts = findRelatedPosts(post);
+  const series = getSeriesForPost(post.slug);
+  // Series siblings already appear in the series box, so related posts point elsewhere.
+  const relatedPosts = findRelatedPosts(
+    post,
+    new Set(series?.entries.map((entry) => entry.slug) ?? []),
+  );
   const postGuides = getGuidesForPost(post.slug);
 
   const jsonLd = {
@@ -235,9 +242,13 @@ export default async function PostPage({ params }: Props) {
         </p>
       )}
 
+      {series && <SeriesBoxTop series={series} />}
+
       <div className="post-body">
         <MdxContent code={post.content} />
       </div>
+
+      {series && <SeriesBoxBottom series={series} />}
 
       {post.tags && post.tags.length > 0 && (
         <div style={{ marginTop: "3rem", borderTop: "1px solid var(--border-color)", paddingTop: "1.5rem" }}>
