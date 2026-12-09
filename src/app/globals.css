@@ -202,6 +202,47 @@ a:hover {
 .nav-link {
   color: var(--text-main);
   position: relative;
+  white-space: nowrap;
+}
+
+/* Tablet: let the menu wrap onto two lines instead of squeezing words */
+@media (max-width: 1000px) {
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+}
+
+/* Phone: one swipeable row; never break a menu word into vertical letters */
+@media (max-width: 600px) {
+  .site-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    font-size: 0.98rem;
+    overflow-x: auto;
+    padding: 0.6rem 1.5rem 0.6rem 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    flex: 0 0 auto;
+  }
+
+  .logo-area {
+    margin-bottom: 1rem;
+  }
+
+  .logo-sub {
+    font-size: 0.85rem;
+  }
 }
 
 .nav-link:hover {
@@ -339,7 +380,6 @@ a:hover {
   display: flex;
   flex: 0 0 1.5rem;
   font-family: var(--font-serif);
-  font-style: italic;
   height: 1.5rem;
   justify-content: center;
 }
@@ -646,7 +686,6 @@ a:hover {
 .category-tag {
   display: inline-block;
   font-family: var(--font-serif);
-  font-style: italic;
   font-weight: bold;
   color: var(--brand-burgundy);
   font-size: 0.9rem;
@@ -683,7 +722,6 @@ a:hover {
 
 .excerpt {
   font-family: var(--font-serif-body);
-  font-style: italic;
   font-size: 1.15rem;
   color: var(--brand-burgundy);
   line-height: 1.7;
@@ -789,6 +827,57 @@ a:hover {
   line-height: 1.6;
   margin-bottom: 1.5rem;
   flex-grow: 1;
+}
+
+/* Phone: compact cards so more than one essay fits on a screen */
+@media (max-width: 600px) {
+  .featured-hero {
+    margin-bottom: 2rem;
+  }
+
+  .featured-content {
+    padding: 0;
+  }
+
+  .featured-title {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .featured-content .excerpt,
+  .card-excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .featured-content .excerpt {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-excerpt {
+    margin-bottom: 1rem;
+  }
+
+  .featured-content .tag-list,
+  .article-card-content .tag-list {
+    display: none;
+  }
+
+  .article-grid {
+    gap: 1.5rem;
+  }
+
+  .article-card-content {
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+  }
 }
 
 /* Footer styles */
@@ -973,7 +1062,6 @@ a:hover {
   font-family: var(--font-sans);
   font-size: 0.9rem;
   color: var(--text-muted);
-  font-style: italic;
 }
 
 
@@ -1565,7 +1653,6 @@ a:hover {
 
 .search-input::placeholder {
   color: var(--text-muted);
-  font-style: italic;
   opacity: 0.7;
 }
 

@@ -47,3 +47,9 @@ tmp/
 # velite
 .velite
 
+
+# oh-my-claudecode state
+.omc/
+
+# local dev server logs
+.dev-server*.log

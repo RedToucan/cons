@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import HomeModeTabs from '@/components/HomeModeTabs';
 import { getCategoryHref, getCategoryLabel } from '@/data/categories';
+import { getSubcategoryLabel } from '@/lib/subcategories';
 
 export interface PostItemMeta {
   slug: string;
@@ -23,26 +24,6 @@ export interface PostItemMeta {
     readingTime?: number;
   };
 }
-
-const subcategoryMap: { [key: string]: string } = {
-  marriage: '결혼',
-  money: '돈/자산',
-  anger: '분노',
-  charity: '자선',
-  drug: '마약',
-  happiness: '행복',
-  honest: '정직',
-  barbrastreisand: '바브라 스트라이샌드',
-  soros: '조지 소로스',
-  pelosi: '낸시 펠로시',
-  elainechao: '일레인 차오',
-  angelachao: '앤절라 차오',
-  mcconnell: '미치 매코널',
-  machinepolitics: '기계정치',
-  chomsky: '노암 촘스키',
-  psychology: '심리학',
-  replicationcrisis: '재현성 위기',
-};
 
 function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString('ko-KR', {
@@ -173,7 +154,7 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
               : tagFilter
               ? `태그: #${tagFilter}`
               : `카테고리: ${categoryDisplayName}`}
-            {subcategoryFilter && ` > ${subcategoryMap[subcategoryFilter.toLowerCase()] || subcategoryFilter}`}
+            {subcategoryFilter && ` > ${getSubcategoryLabel(subcategoryFilter) || subcategoryFilter}`}
             {searchFilter && (
               <span
                 style={{
@@ -210,7 +191,7 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
           </Link>
           {availableSubcategories.map((sub) => {
             const isActive = subcategoryFilter?.toLowerCase() === sub;
-            const displayName = subcategoryMap[sub] || sub;
+            const displayName = getSubcategoryLabel(sub) || sub;
             return (
               <Link
                 key={sub}
@@ -242,8 +223,8 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
           <div className="featured-content" style={featuredPost.cover ? {} : { gridColumn: '1 / -1' }}>
             <Link href={getCategoryHref(featuredPost.category)} className="category-tag">
               {getCategoryLabel(featuredPost.category)}
-              {featuredPost.subcategory &&
-                ` > ${subcategoryMap[featuredPost.subcategory.toLowerCase()] || featuredPost.subcategory}`}
+              {getSubcategoryLabel(featuredPost.subcategory) &&
+                ` > ${getSubcategoryLabel(featuredPost.subcategory)}`}
             </Link>
             <h2 className="featured-title">
               <Link href={`/posts/${featuredPost.slug}`}>{featuredPost.title}</Link>
@@ -294,8 +275,8 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
           <div className="featured-content" style={featuredPost.cover ? {} : { gridColumn: '1 / -1' }}>
             <Link href={getCategoryHref(featuredPost.category)} className="category-tag">
               {getCategoryLabel(featuredPost.category)}
-              {featuredPost.subcategory &&
-                ` > ${subcategoryMap[featuredPost.subcategory.toLowerCase()] || featuredPost.subcategory}`}
+              {getSubcategoryLabel(featuredPost.subcategory) &&
+                ` > ${getSubcategoryLabel(featuredPost.subcategory)}`}
             </Link>
             <h2 className="featured-title">
               <Link href={`/posts/${featuredPost.slug}`}>{featuredPost.title}</Link>
@@ -354,8 +335,8 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
                 <div className="article-card-content">
                   <Link href={getCategoryHref(post.category)} className="category-tag">
                     {getCategoryLabel(post.category)}
-                    {post.subcategory &&
-                      ` > ${subcategoryMap[post.subcategory.toLowerCase()] || post.subcategory}`}
+                    {getSubcategoryLabel(post.subcategory) &&
+                ` > ${getSubcategoryLabel(post.subcategory)}`}
                   </Link>
                   <h4 className="card-title">
                     <Link href={`/posts/${post.slug}`}>{post.title}</Link>

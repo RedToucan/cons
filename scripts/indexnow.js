@@ -5,8 +5,10 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const key = "7f7f0c5a3b2b4e859b8a07c3905c10a4";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://argosnotes.com";
+const key = "9268233ad90c9f1120d2776de0558da9";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://argosnotes.com").replace(/\/+$/, '');
+// Only notify about posts published or updated recently; resubmitting every URL on every build looks like spam.
+const RECENT_DAYS = 14;
 const host = siteUrl.replace(/^https?:\/\//, '');
 
 async function submitUrls() {
@@ -23,8 +25,10 @@ async function submitUrls() {
       `${siteUrl}/about`
     ];
 
+    const cutoff = Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000;
     postsData.forEach(post => {
-      if (post.slug) {
+      const changed = new Date(post.updated || post.date).getTime();
+      if (post.slug && changed >= cutoff) {
         urls.push(`${siteUrl}/posts/${post.slug}`);
       }
     });

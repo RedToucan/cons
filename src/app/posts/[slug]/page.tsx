@@ -10,24 +10,7 @@ import {
   getCategoryLabel,
 } from "@/data/categories";
 import { getGuidesForPost } from "@/lib/guides";
-
-const subcategoryMap: { [key: string]: string } = {
-  marriage: "결혼",
-  money: "돈/자산",
-  anger: "분노",
-  charity: "자선",
-  drug: "마약",
-  happiness: "행복",
-  honest: "정직",
-  barbrastreisand: "바브라 스트라이샌드",
-  soros: "조지 소로스",
-  pelosi: "낸시 펠로시",
-  elainechao: "일레인 차오",
-  angelachao: "앤절라 차오",
-  mcconnell: "미치 매코널",
-  machinepolitics: "기계정치",
-  chomsky: "노암 촘스키",
-};
+import { getSubcategoryLabel } from "@/lib/subcategories";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -232,7 +215,8 @@ export default async function PostPage({ params }: Props) {
       <header className="post-header">
         <Link href={categoryHref} className="category-tag">
           {categoryKorean}
-          {post.subcategory && ` > ${subcategoryMap[post.subcategory.toLowerCase()] || post.subcategory}`}
+          {getSubcategoryLabel(post.subcategory) &&
+                ` > ${getSubcategoryLabel(post.subcategory)}`}
         </Link>
         <h1 className="post-title">{post.title}</h1>
         <div className="post-meta">

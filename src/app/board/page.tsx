@@ -285,8 +285,7 @@ export default function BoardPage() {
             padding: '4rem 2rem',
             border: '1px dashed var(--border-color)',
             borderRadius: '8px',
-            color: 'var(--text-muted)',
-            fontStyle: 'italic'
+            color: 'var(--text-muted)'
           }}>
             아직 등록된 의견이 없습니다. 첫 번째 의견을 남겨보세요!
           </div>
