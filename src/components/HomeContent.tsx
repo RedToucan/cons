@@ -129,6 +129,23 @@ export default function HomeContent({ allPosts }: { allPosts: PostItemMeta[] }) 
 
   return (
     <div>
+      {isDefaultHome && (
+        <section className="home-intro" aria-label="블로그 소개">
+          <p className="home-intro-lead">
+            어느 편이 옳은가보다, 우리는 어떻게 틀린 것을 믿게 되는가를 묻습니다.
+            심리학 실험과 데이터로 정치적 믿음을 따지고, 같은 잣대를 내 편에도 댑니다.
+          </p>
+          <div className="home-intro-series">
+            <span>연재로 시작하기</span>
+            <Link href="/posts/four-events-that-triggered-the-replication-crisis">재현성 위기</Link>
+            <Link href="/posts/experiments-too-beautiful-to-doubt">재현성 위기 사례</Link>
+            <Link href="/posts/how-disgust-distorts-trials">사법과 혐오</Link>
+            <Link href="/posts/why-conservatism-does-not-seek-hegemony">산과 물</Link>
+            <Link href="/about" className="home-intro-about">이 블로그의 판단 방식 →</Link>
+          </div>
+        </section>
+      )}
+
       {!categoryFilter && !tagFilter && !searchFilter && (
         <HomeModeTabs
           active={modeFilter === 'all' ? 'archive' : 'featured'}

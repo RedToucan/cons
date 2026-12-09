@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     (process.env.NEXT_PUBLIC_SITE_URL || "https://argosnotes.com").replace(/\/+$/, "")
   ),
   title: "아르고스의 노트 | 심리학과 경험주의로 읽는 세상",
-  description: "심리학과 경험주의로 읽는 세상을 나누는 조용한 사색의 공간. 철학, 심리학, 역사, 정치, 문화를 다룹니다.",
+  description: "진영이 아니라 근거로 판단합니다. 심리학 실험과 데이터, 재현성 검증으로 정치적 믿음을 따져 보는 경험주의적 보수주의 에세이.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "아르고스의 노트 | 심리학과 경험주의로 읽는 세상",
-    description: "심리학과 경험주의로 읽는 세상을 나누는 조용한 사색의 공간. 철학, 심리학, 역사, 정치, 문화를 다룹니다.",
+    description: "진영이 아니라 근거로 판단합니다. 심리학 실험과 데이터, 재현성 검증으로 정치적 믿음을 따져 보는 경험주의적 보수주의 에세이.",
     url: "/",
     siteName: "아르고스의 노트",
     locale: "ko_KR",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "아르고스의 노트 | 심리학과 경험주의로 읽는 세상",
-    description: "심리학과 경험주의로 읽는 세상을 나누는 조용한 사색의 공간. 철학, 심리학, 역사, 정치, 문화를 다룹니다.",
+    description: "진영이 아니라 근거로 판단합니다. 심리학 실험과 데이터, 재현성 검증으로 정치적 믿음을 따져 보는 경험주의적 보수주의 에세이.",
   },
 };
 
